@@ -50,6 +50,7 @@
     'index.html': 'home',
     '': 'home',
     'work.html': 'work',
+    'projects.html': 'projects',
     'contact.html': 'contact'
   };
 
