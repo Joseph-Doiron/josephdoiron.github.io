@@ -431,6 +431,7 @@ html[data-theme="light"] .btn-primary{background:#ffffff; color:#111827;}
 .project-media{
   margin-top: 1.3rem;
   width: 100%;
+  max-width: 900px;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -438,6 +439,13 @@ html[data-theme="light"] .btn-primary{background:#ffffff; color:#111827;}
   display: grid;
   place-items: center;
   color: var(--muted);
+  overflow: hidden;
+}
+.project-media video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
 }
 .project-media--placeholder{
   border: 1.5px dashed color-mix(in srgb, var(--muted) 55%, transparent);
