@@ -1,0 +1,14 @@
+{
+  "name": "web-portfolio",
+  "version": "1.0.0",
+  "description": "My Web Portfolio",
+  "main": "main.js",
+  "scripts": {
+    "dev": "npx http-server -p 8000 -o",
+    "build": "echo \"Build complete\"",
+    "start": "npx http-server"
+  },
+  "keywords": ["portfolio", "web"],
+  "author": "",
+  "license": "ISC"
+}
