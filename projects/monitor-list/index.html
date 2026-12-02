@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Monitor List: a field device sign-out tracker built for Manitoka. Interactive demo with sample data." />
+  <title>Monitor List | Joseph</title>
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="monitor-list.css" />
+  <script defer src="../../main.js"></script>
+  <script defer src="sample-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div id="vanta-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="site-header">
+      <div class="wrap">
+        <nav class="nav" aria-label="Primary">
+          <a class="brand" href="../../index.html" aria-label="Home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">Joseph</span>
+          </a>
+
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+
+          <div id="nav-links" class="nav-links">
+            <a href="../../index.html" data-nav="home">Home</a>
+            <a href="../../work.html" data-nav="work">Work</a>
+            <a href="../../projects.html" data-nav="projects" aria-current="page">Projects</a>
+            <a href="../../contact.html" data-nav="contact">Contact</a>
+
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 2v2.5M12 19.5V22M4 12H2M22 12h-2M5.1 5.1 6.9 6.9M17.1 17.1l1.8 1.8M18.9 6.9l1.8-1.8M6.9 17.1l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section" aria-labelledby="mlx-title">
+        <div class="wrap section-inner">
+          <a class="btn btn-ghost mlx-back" href="../../projects.html">
+            <span aria-hidden="true">&larr;</span> Back to projects
+          </a>
+
+          <h1 id="mlx-title" class="h2">Monitor List</h1>
+          <p class="lead">
+            A freelance project for Manitoka. Their oil field supervisors used paper sheets to track which gas monitors,
+            radios, GPS units and airport cards were signed out, who had them, and when they were due back.
+            I replaced that with a web app the supervisors use every shift. Below is a working copy of its main dashboard.
+          </p>
+          <p class="mlx-demo-note">
+            Demo only: the data is made up, nothing is saved to a database, and every change resets when you reload the page.
+          </p>
+
+          <!-- ===================== Demo app ===================== -->
+          <div class="mlx" aria-label="Monitor List dashboard demo">
+            <header class="mlx-header">
+              <div>
+                <h2 class="mlx-title">Radio &amp; monitor tracker</h2>
+                <p class="mlx-subtitle">Track which radios and gas monitors are signed out, to whom, and when.</p>
+              </div>
+              <span class="mlx-user">
+                Demo Supervisor
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </header>
+
+            <div id="mlxSummary" class="mlx-summary" aria-label="Device counts by type"></div>
+
+            <div class="mlx-actionbar">
+              <div class="mlx-popover-anchor">
+                <button id="mlxDueBtn" type="button" class="mlx-btn mlx-btn--outline" aria-expanded="false" aria-controls="mlxDuePanel">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Due soon
+                  <span id="mlxDueBadge" class="mlx-count mlx-count--red" hidden></span>
+                </button>
+                <div id="mlxDuePanel" class="mlx-popover mlx-popover--due" hidden>
+                  <div class="mlx-popover-head"><strong>Due in the next 7 days</strong></div>
+                  <div id="mlxDueList" class="mlx-due-list"></div>
+                </div>
+              </div>
+
+              <div class="mlx-actionbar-right">
+                <button type="button" class="mlx-btn mlx-btn--lg mlx-btn--blue" data-demo-only="In the real app this opens the Return page: scan a QR code or pick from the signed-out list.">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                  Return devices
+                </button>
+                <button type="button" class="mlx-btn mlx-btn--lg mlx-btn--green" data-demo-only="In the real app this opens the Assign page: scan devices, pick an employee, set a due date.">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+                  Assign devices
+                </button>
+              </div>
+            </div>
+
+            <div class="mlx-toolbar">
+              <label class="mlx-search">
+                <span class="mlx-sr">Search devices</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="mlxSearch" type="search" placeholder="Search by serial number or name" autocomplete="off" />
+              </label>
+
+              <div class="mlx-toolbar-right">
+                <span id="mlxCount" class="mlx-muted mlx-small"></span>
+                <button id="mlxExportBtn" type="button" class="mlx-btn mlx-btn--outline mlx-btn--sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                  Export
+                </button>
+                <div class="mlx-popover-anchor">
+                  <button id="mlxFilterBtn" type="button" class="mlx-btn mlx-btn--outline mlx-btn--sm" aria-expanded="false" aria-controls="mlxFilterPanel">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    Filter
+                    <span id="mlxFilterBadge" class="mlx-count" hidden></span>
+                  </button>
+                  <div id="mlxFilterPanel" class="mlx-popover mlx-popover--right" hidden>
+                    <div class="mlx-popover-head">
+                      <strong>Filter devices</strong>
+                      <button id="mlxFilterClear" type="button" class="mlx-link" hidden>Clear all</button>
+                    </div>
+                    <p class="mlx-group-label">Type</p>
+                    <div id="mlxFilterTypes" class="mlx-toggles"></div>
+                    <p class="mlx-group-label">Status</p>
+                    <div id="mlxFilterStatuses" class="mlx-toggles"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mlx-table-card">
+              <div class="mlx-table-scroll">
+                <table class="mlx-table">
+                  <thead>
+                    <tr>
+                      <th>Serial number</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th>Assigned to</th>
+                      <th>Signed out at</th>
+                      <th>Due back</th>
+                      <th class="mlx-notes-col">Notes</th>
+                      <th class="mlx-right"><span class="mlx-sr">Action</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="mlxTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="mlxCards" class="mlx-cards"></div>
+
+            <p class="mlx-footnote">Assign and Return update device status live. Retired devices are hidden unless you filter for them.</p>
+
+            <!-- Assign dialog -->
+            <dialog id="mlxAssignDialog" class="mlx-dialog" aria-labelledby="mlxAssignTitle">
+              <form id="mlxAssignForm" class="mlx-dialog-body">
+                <h3 id="mlxAssignTitle" class="mlx-dialog-title">Assign device</h3>
+                <label class="mlx-field">
+                  <span>Employee</span>
+                  <input id="mlxAssignName" type="text" list="mlxEmployees" required placeholder="Start typing a name" autocomplete="off" />
+                  <datalist id="mlxEmployees"></datalist>
+                </label>
+                <label class="mlx-field">
+                  <span>Due back</span>
+                  <input id="mlxAssignDue" type="date" />
+                </label>
+                <label class="mlx-check">
+                  <input id="mlxAssignContinuous" type="checkbox" />
+                  <span>Continuous (no due date)</span>
+                </label>
+                <div class="mlx-dialog-actions">
+                  <button type="button" class="mlx-btn mlx-btn--outline" data-close>Cancel</button>
+                  <button type="submit" class="mlx-btn mlx-btn--green">Assign</button>
+                </div>
+              </form>
+            </dialog>
+
+            <!-- Return dialog -->
+            <dialog id="mlxReturnDialog" class="mlx-dialog" aria-labelledby="mlxReturnTitle">
+              <div class="mlx-dialog-body">
+                <h3 id="mlxReturnTitle" class="mlx-dialog-title">Return device</h3>
+                <p id="mlxReturnText" class="mlx-muted"></p>
+                <div class="mlx-dialog-actions">
+                  <button type="button" class="mlx-btn mlx-btn--outline" data-close>Cancel</button>
+                  <button id="mlxReturnConfirm" type="button" class="mlx-btn mlx-btn--blue">Return</button>
+                </div>
+              </div>
+            </dialog>
+
+            <div id="mlxToast" class="mlx-toast" role="status" aria-live="polite"></div>
+          </div>
+          <!-- =================== End demo app =================== -->
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="mlx-features">
+        <div class="wrap section-inner">
+          <h2 id="mlx-features" class="h2">What the full app does</h2>
+          <p class="lead">
+            The demo above shows the dashboard only. The production app, built with Next.js and Supabase and deployed on Vercel, also includes:
+          </p>
+
+          <div class="entry project-entry">
+            <h3>Built with</h3>
+            <div class="tech-pills" aria-label="Tech stack">
+              <span class="tech-pill">Next.js</span>
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">TypeScript</span>
+              <span class="tech-pill">Tailwind CSS</span>
+              <span class="tech-pill">Supabase (Postgres, Auth, RLS)</span>
+              <span class="tech-pill">Vercel</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="entry">
+              <h3>Day-to-day workflow</h3>
+              <ul class="bullets">
+                <li><strong>QR code assign and return:</strong> supervisors scan a device with the phone camera, pick the employee, and set a due date or mark it continuous.</li>
+                <li><strong>Overdue and due-soon alerts:</strong> devices past their return date are flagged on the dashboard with a one-tap Return.</li>
+                <li><strong>Inline editing:</strong> notes and due dates can be changed right from the table.</li>
+                <li><strong>Device history:</strong> each device has a 6-month record of who had it, who signed it out, and who checked it back in.</li>
+                <li><strong>Phone friendly:</strong> the table becomes cards on small screens, since most use happens out in the field.</li>
+              </ul>
+            </div>
+            <div class="entry">
+              <h3>Admin and data</h3>
+              <ul class="bullets">
+                <li><strong>CSV bulk import:</strong> load employees and devices from a spreadsheet, with column detection, a preview, and a list of problem rows.</li>
+                <li><strong>Reports:</strong> print to PDF or export to CSV exactly what the current filters show.</li>
+                <li><strong>Supervisor accounts:</strong> name and 6-digit PIN login, with tools to create, rename and deactivate supervisors.</li>
+                <li><strong>Retire and delete:</strong> a separate management view to retire worn-out devices or delete them behind a timed confirmation.</li>
+                <li><strong>Audit log:</strong> changes are recorded, and a nightly job clears history older than 7 months.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <div>&copy; <span id="year"></span> Joseph Doiron</div>
+        <div class="footer-links">
+          <a href="https://github.com/JosephDoiron" aria-label="GitHub">GitHub</a>
+          <a href="https://www.linkedin.com/in/joseph-doiron-3738373b3/" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+  <script>
+    function initVantaWaves() {
+      const isDark = (document.documentElement.getAttribute("data-theme") === "dark");
+
+      if (window._vanta) {
+        window._vanta.destroy();
+        window._vanta = null;
+      }
+
+      const baseConfig = {
+        el: "#vanta-bg",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        shininess: 150.00,
+        waveHeight: 40.00,
+        waveSpeed: 0.30,
+        zoom: 0.65
+      };
+
+      const darkConfig = {
+        ...baseConfig,
+        color: 0x61a2f
+      };
+
+      const lightConfig = {
+        ...baseConfig,
+        color: 0x4d646e
+      };
+
+      window._vanta = VANTA.WAVES(isDark ? darkConfig : lightConfig);
+    }
+
+    window.addEventListener("load", () => {
+      initVantaWaves();
+
+      const themeBtn = document.getElementById("themeToggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          setTimeout(initVantaWaves, 0);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
