@@ -54,7 +54,9 @@
     'contact.html': 'contact'
   };
 
-  const currentKey = map[page] || 'home';
+  // Project demo pages live under /projects/<name>/, so highlight Projects for them
+  const inProjectsFolder = /\/projects\//i.test(window.location.pathname);
+  const currentKey = inProjectsFolder ? 'projects' : (map[page] || 'home');
   document.querySelectorAll('[data-nav]').forEach(a => {
     if (a.getAttribute('data-nav') === currentKey) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
